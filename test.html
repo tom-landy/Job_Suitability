@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scoring tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; font-size: 18px; line-height: 1.5; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #0B1B3F; }
+    h1 { margin-bottom: 0.25rem; }
+    #summary { font-size: 1.3em; font-weight: 800; padding: 0.6rem 1rem; border-radius: 8px; }
+    .all-pass { background: #DFF5E3; color: #0B5A1F; }
+    .some-fail { background: #FDE2E1; color: #8A1C14; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.6rem 0.8rem; border-bottom: 1px solid #DDE2EC; }
+    .tag { display: inline-block; min-width: 3.5rem; font-weight: 800; }
+    .pass .tag { color: #0B5A1F; }
+    .fail .tag { color: #8A1C14; }
+    .detail { display: block; color: #46516B; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <h1>Scoring tests</h1>
+  <p>Runs the quiz scoring against fixed cases and checks the question bank in data.js.</p>
+  <p id="summary" role="status"></p>
+  <ul id="results"></ul>
+  <script src="data.js"></script>
+  <script src="scoring.js"></script>
+  <script src="test.js"></script>
+</body>
+</html>

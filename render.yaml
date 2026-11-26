@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: where-would-you-rather-be
+    runtime: static
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
