@@ -66,6 +66,15 @@ main:focus { outline: none; }
 .error { color: var(--highlight); font-weight: 700; }
 .note { display: inline-block; padding: 0.4em 0.9em; border-radius: 999px; font-weight: 700; background: var(--navy-3); color: var(--on-dark); }
 
+/* ---------- Site nav ---------- */
+
+.site-nav { padding: 0.75rem 0; border-bottom: 1px solid rgb(127 140 170 / 0.35); }
+.site-nav .wrap { display: flex; justify-content: flex-end; }
+.site-nav a { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; padding: 0 0.25rem; font-weight: 800; }
+.dark .site-nav a { color: var(--on-dark); }
+.light .site-nav a { color: var(--ink); }
+.screen-start, .screen-q { min-height: calc(100vh - 4.5rem) !important; }
+
 /* ---------- Buttons ---------- */
 
 .btn {
@@ -277,7 +286,7 @@ s.tally-num, .crossed-num { text-decoration-thickness: 0.12em; text-decoration-c
 
   body, body.dark, body.light { background: #FFFFFF !important; color: #000000; font-size: 11pt; min-height: 0; }
   body { --T: var(--T-lt); --O: var(--O-lt); --S: var(--S-lt); --D: var(--D-lt); --X: var(--X-lt); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .skip, .teacher-bar, .actions, .q-nav, .hint, .t-print { display: none !important; }
+  .skip, .site-nav, .teacher-bar, .actions, .q-nav, .hint, .t-print { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   .screen { padding: 0; min-height: 0 !important; }
 
