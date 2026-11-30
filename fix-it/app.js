@@ -64,53 +64,45 @@
         return '<li><span class="fact-n">' + esc(f[0]) + "</span><span>" + esc(f[1]) + "</span></li>";
       }).join("") + "</ul>" +
       "<p>" + esc(F.about) + "</p>" +
-      "<h3>What happened</h3>" + F.story.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
-      "<h3>The evidence</h3>" +
+      "<h3>Background</h3>" + F.story.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+      "<h3>The figures</h3>" +
       '<table class="data"><thead><tr>' + F.evidence.head.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") +
       "</tr></thead><tbody>" + F.evidence.rows.map(function (r) {
         return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>";
       }).join("") + "</tbody></table>" +
+      "<h3>Your task</h3>" +
       '<blockquote class="brief"><p>"' + esc(F.brief.text) + '"</p><footer>' + esc(F.brief.from) + "</footer></blockquote>" +
       "</div></section>");
 
-    out.push(sheet("Your seats", '<ul class="seats">' + ROLES.map(function (k) {
+    out.push(sheet("Roles", '<ul class="seats">' + ROLES.map(function (k) {
       return '<li style="--c:#' + Q.roles[k].color + '">' + '<div class="seat-name">' + shape(k, "shape-l") +
         "<strong>" + esc(Q.roles[k].name) + '</strong></div><p>' + esc(F.seats[k]) + "</p>" +
         '<p class="seat-who">Name: <span class="fill"></span></p></li>';
     }).join("") + '</ul><p class="note">' + esc(F.seatsNote) + "</p>" +
-      "<h2>The money</h2>" +
+      "<h2>Costs</h2>" +
       '<div class="cols"><div><h3>Already spent</h3><table class="data money">' + F.money.spent.map(function (r) {
         return "<tr><th>" + esc(r[0]) + '</th><td class="num">' + esc(r[1]) + "</td></tr>";
       }).join("") + "</table>" +
-      '<p class="budget">Budget from today: <strong>£12,000</strong> · Time: <strong>12 weeks</strong></p></div>' +
-      "<div><h3>Questions for Finance &amp; Quality</h3><ol>" + F.money.questions.map(function (q) {
+      '<p class="budget">Budget: <strong>£12,000</strong>. Time: <strong>12 weeks</strong>.</p></div>' +
+      "<div><h3>Finance &amp; Quality questions</h3><ol>" + F.money.questions.map(function (q) {
         return "<li>" + esc(q) + "</li>";
       }).join("") + "</ol></div></div>" +
-      "<h3>What you can buy (costs from today)</h3>" +
+      "<h3>Options and costs</h3>" +
       '<table class="data money">' + F.money.options.map(function (g) {
         return '<tr class="group"><th colspan="3">' + esc(g.group) + "</th></tr>" + g.items.map(function (i) {
           return '<tr><td class="code">' + esc(i[0]) + "</td><td>" + esc(i[1]) + '</td><td class="num">' + esc(i[2]) + "</td></tr>";
         }).join("");
       }).join("") + "</table>", "", "Team pack"));
 
-    // Toolbox over two pages: groups fill the first page up to nine tools.
-    var pages = [[], []], count = 0;
-    F.tools.forEach(function (g) {
-      var target = (pages[1].length || count + g.items.length > 9) ? 1 : 0;
-      pages[target].push(g);
-      if (target === 0) count += g.items.length;
-    });
-    pages.forEach(function (groups, n) {
-      out.push(sheet("Toolbox " + (n + 1) + " of 2", '<p class="rule">' + esc(F.toolRule) + "</p>" +
-        '<table class="tools"><thead><tr><th>Tool</th><th>What it is</th><th>Use it when</th><th>Watch out</th></tr></thead>' +
-        groups.map(function (g) {
-          var head = g.seat === "all" ? '<span class="seat-tag">Any seat</span>' : seatTag(g.seat);
-          return '<tbody><tr class="group"><th colspan="4">' + head + "</th></tr>" + g.items.map(function (t) {
-            return '<tr><th class="tool-name"><span class="tick" aria-hidden="true"></span>' + esc(t[0]) + "</th><td>" +
-              esc(t[1]) + "</td><td>" + esc(t[2]) + "</td><td>" + esc(t[3]) + "</td></tr>";
-          }).join("") + "</tbody>";
-        }).join("") + "</table>", "", "Team pack"));
-    });
+    out.push(sheet("Toolbox", '<p class="rule">' + esc(F.toolRule) + "</p>" +
+      '<table class="tools"><thead><tr><th>Tool</th><th>What it is</th></tr></thead>' +
+      F.tools.map(function (g) {
+        var head = g.seat === "all" ? '<span class="seat-tag">Any role</span>' : seatTag(g.seat);
+        return '<tbody><tr class="group"><th colspan="2">' + head + "</th></tr>" + g.items.map(function (t) {
+          return '<tr><th class="tool-name"><span class="tick" aria-hidden="true"></span>' + esc(t[0]) + "</th><td>" +
+            esc(t[1]) + "</td></tr>";
+        }).join("") + "</tbody>";
+      }).join("") + "</table>", "", "Team pack"));
 
     var M = F.stakeMap;
     out.push(sheet("Stakeholder map", "<p>" + esc(M.intro) + "</p>" +
@@ -128,7 +120,7 @@
       ganttRows += '<tr><td class="task"></td>' + new Array(P.weeks + 1).join("<td></td>") + "</tr>";
     }
 
-    out.push(sheet("Planning sheet 1: decide", "<h3>1. " + esc(P.causesQ) + "</h3>" +
+    out.push(sheet("Planning sheet 1", "<h3>1. " + esc(P.causesQ) + "</h3>" +
       '<ol class="write-list">' + [1, 2, 3].map(function () { return '<li><span class="line"></span></li>'; }).join("") + "</ol>" +
       "<h3>2. " + esc(P.decisionQ) + "</h3>" +
       '<ul class="ticks">' + P.decisionOptions.map(function (o) {
@@ -139,24 +131,31 @@
       '<p class="label">' + esc(P.notChosenQ) + "</p>" + lines(2) +
       "<h3>4. Stakeholder log</h3>" + blankTable(P.logHead, P.logRows, "log"), "", "Team pack"));
 
-    out.push(sheet("Planning sheet 2: plan", "<h3>5. Our package (must fit £12,000)</h3>" +
+    out.push(sheet("Planning sheet 2", "<h3>5. Our package (£12,000 or less)</h3>" +
       '<table class="write package"><thead><tr><th>' + esc(P.packageHead[0]) + "</th><th>" + esc(P.packageHead[1]) +
       "</th></tr></thead><tbody>" + new Array(P.packageRows + 1).join("<tr><td></td><td></td></tr>") +
       '</tbody><tfoot><tr><th>Total</th><td></td></tr></tfoot></table>' +
-      '<p class="label">What it saves every 12 weeks, with working:</p>' + lines(3) +
-      "<h3>6. Our 12 weeks to Easter</h3>" +
-      '<p class="small">Shade the weeks for each task. Circle the critical path.</p>' +
+      '<p class="label">What it will save every 12 weeks (show your working):</p>' + lines(3) +
+      "<h3>6. Our 12-week plan</h3>" +
+      '<p class="small">Shade the weeks for each task and mark the critical path.</p>' +
       '<table class="write gantt"><thead><tr><th class="task">Task</th>' + weeks + "</tr></thead><tbody>" +
       ganttRows + "</tbody></table>" +
-      "<h3>7. How we will know it is working by Easter</h3>" + lines(3), "", "Team pack"));
+      "<h3>7. How we will know it has worked by Easter</h3>" + lines(3), "", "Team pack"));
 
-    out.push(sheet("Your pitch", "<p>" + esc(F.pitch.intro) + "</p>" +
-      '<ul class="pitch">' + ROLES.map(function (k) {
-        return '<li style="--c:#' + Q.roles[k].color + '"><div class="seat-name">' + shape(k, "shape-l") +
-          "<strong>" + esc(Q.roles[k].name) + "</strong></div><p>" + esc(F.pitch.parts[k]) + "</p>" + lines(3) + "</li>";
-      }).join("") + "</ul>" +
-      "<h3>Your pitch must answer</h3><ul>" + F.pitch.must.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" +
-      '<p class="label">Why this is the best solution, in one sentence:</p>' + lines(2), "", "Team pack"));
+    var R = F.report;
+    out.push(sheet("Your report", "<p>" + esc(R.intro) + "</p>" +
+      '<div class="memo">' + R.memo.map(function (m) {
+        return '<p><span class="memo-k">' + esc(m) + '</span>' + (/:$/.test(m) ? '<span class="fill fill-wide"></span>' : "") + "</p>";
+      }).join("") + "</div>" +
+      '<table class="data report"><thead><tr><th>Section</th><th>Written by</th><th>What to include</th></tr></thead><tbody>' +
+      R.sections.map(function (r) {
+        var who = r.seat === "all" ? '<span class="seat-tag">Whole team</span>' : seatTag(r.seat);
+        return "<tr><th>" + esc(r.title) + "</th><td>" + who + "</td><td>" + esc(r.text) + "</td></tr>";
+      }).join("") + "</tbody></table>" +
+      '<p class="small">' + esc(F.seatsNote) + "</p>" +
+      "<h3>" + esc(R.checklistTitle) + '</h3><ul class="checklist">' + R.checklist.map(function (c) {
+        return '<li><span class="box" aria-hidden="true"></span>' + esc(c) + "</li>";
+      }).join("") + "</ul>", "", "Team pack"));
 
     return out.join("");
   }
@@ -194,10 +193,10 @@
       T.links.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" +
       '<div class="cols"><div><h3>Print</h3><table class="data">' + T.print.map(function (p) {
         return "<tr><th>" + esc(p[0]) + "</th><td>" + esc(p[1]) + "</td></tr>";
-      }).join("") + "</table></div><div><h3>Set up</h3><ul>" + T.setup.map(function (s) {
+      }).join("") + "</table></div><div><h3>Before the lesson</h3><ul>" + T.setup.map(function (s) {
         return "<li>" + esc(s) + "</li>";
       }).join("") + "</ul></div></div>" +
-      "<h3>How it runs</h3><ol class=\"flow\">" + T.flow.map(function (f) {
+      "<h3>Running the lesson</h3><ol class=\"flow\">" + T.flow.map(function (f) {
         return "<li><strong>" + esc(f[0]) + ".</strong> " + esc(f[1]) + "</li>";
       }).join("") + "</ol>" +
       "<h3>The real causes</h3><ul>" + T.causes.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
@@ -207,26 +206,26 @@
     var half = Math.ceil(T.cardMap.length / 2);
     [T.cardMap.slice(0, half), T.cardMap.slice(half)].forEach(function (rows, n) {
       out.push(sheet("Card map " + (n + 1) + " of 2", '<table class="data cardmap"><thead><tr><th>Card</th><th>Who</th><th>Seat</th><th>P / I</th>' +
-        "<th>What it tests</th><th>Points to</th><th>Clashes with</th></tr></thead><tbody>" +
+        "<th>What it raises</th><th>Useful tools</th><th>Links to</th></tr></thead><tbody>" +
         rows.map(function (r) {
           var c = F.cards[r[0] - 1];
           return '<tr><td class="num">' + r[0] + "</td><td>" + esc(c.who) + "</td><td>" + shape(c.seat) + "</td><td>" +
             esc(c.power.charAt(0) + " / " + c.interest.charAt(0)) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) +
             "</td><td>" + esc(r[3]) + "</td></tr>";
-        }).join("") + "</tbody></table>" + (n === 0 ? '<p class="small">P / I: power and interest as printed on the card. H is high, L is low.</p>' : ""),
+        }).join("") + "</tbody></table>" + (n === 0 ? '<p class="small">P / I is the power and interest printed on the card (H high, L low).</p>' : ""),
         "teacher", "Teacher only"));
     });
 
     var judgeRows = "";
     for (var i = 0; i < 4; i++) judgeRows += "<tr><td></td>" + T.criteria.map(function () { return "<td></td>"; }).join("") + "<td></td></tr>";
-    out.push(sheet("Numbers and judging", "<h3>A sample package</h3>" +
+    out.push(sheet("Costs and marking", "<h3>A sample package</h3>" +
       '<div class="cols"><div><table class="data money">' + T.sample.items.map(function (r) {
         return "<tr><th>" + esc(r[0]) + '</th><td class="num">' + esc(r[1]) + "</td></tr>";
       }).join("") + '<tr class="total"><th>Total</th><td class="num">' + esc(T.sample.total) + "</td></tr></table></div>" +
       "<div><ul>" + T.sample.working.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" +
       '<p class="small">' + esc(T.sample.note) + "</p></div></div>" +
-      "<h3>Board questions (one per team)</h3><ol>" + T.boardQs.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ol>" +
-      "<h3>Judging: score each 1 to 4</h3>" +
+      "<h3>" + esc(T.boardQsTitle) + "</h3><ol>" + T.boardQs.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ol>" +
+      "<h3>Marking the reports: score each 1 to 4</h3>" +
       '<table class="write judge"><thead><tr><th>Team</th>' + T.criteria.map(function (c) {
         return "<th>" + esc(c) + "</th>";
       }).join("") + "<th>Total</th></tr></thead><tbody>" + judgeRows + "</tbody></table>", "teacher", "Teacher only"));

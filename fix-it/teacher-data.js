@@ -1,70 +1,70 @@
 // Fix It: teacher notes. Only loaded when printing the teacher part.
 window.FIXIT_TEACHER = {
-  "aim": "Teams pick the right management tools to fix a change that went wrong, react to stakeholders, and pitch why their plan is the best solution.",
+  "aim": "Teams choose management tools to sort out a change that has gone wrong, respond to stakeholders, and write a report recommending what the hotel should do.",
   "links": [
-    "Seats come from Where Would You Rather Be?: each student sits in the seat their top shape gave them.",
-    "The tools are the ones teams met in Managing Change. This lesson asks them to choose, not just use."
+    "Students sit in the role the Where Would You Rather Be? quiz gave them.",
+    "The tools are the ones used in the Managing Change lesson. This time teams have to choose which ones to use."
   ],
   "print": [
     ["Teacher notes", "1 copy"],
-    ["Team pack", "1 per team (double-sided is fine)"],
-    ["Stakeholder cards", "1 set, cut up along the dashed lines"]
+    ["Team pack", "1 per team"],
+    ["Stakeholder cards", "1 set, cut along the dashed lines"]
   ],
   "setup": [
-    "Teams of three or four, one person per seat. In a team of three, Operations also takes Finance & Quality and its cards.",
-    "Shuffle the cards and keep them face down. Keep one or two back to play on a team that looks too comfortable."
+    "Teams of three or four with one person in each role. In a team of three, Operations also does Finance & Quality.",
+    "Shuffle the cards and keep them face down. You may want to hold one or two back to give to a team that needs more of a challenge."
   ],
   "flow": [
-    ["Seats", "Each person finds their seat on the front of the team pack. The Coordinator reads the brief aloud."],
-    ["Diagnose", "Use the evidence table. Teams name three causes, not symptoms. Push them past \"the system is rubbish\"."],
-    ["Choose tools", "No more than five tools, at least one per seat, and one tool they rejected with a reason."],
-    ["Stakeholder rounds", "Deal two cards to each team, three times. Each card goes to the seat named on it, who reads it out. The team discusses, then the Coordinator decides: accept, adapt or reject. Log every card."],
-    ["Build the plan", "Decision, package inside £12,000, and a 12-week plan to Easter with the critical path marked."],
-    ["Pitch", "Every seat presents its own part. Ask each team one board question."],
-    ["Debrief", "Which card changed your plan most? Which tool earned its place? Did the right person make the calls?"]
+    ["Roles", "Students write their names on the Roles page. The Coordinator reads the brief to the team."],
+    ["Causes", "Teams use the figures to agree the three main causes. Push them beyond \"the system doesn't work\"."],
+    ["Tools", "Up to five tools, each person using at least one, plus one tool they decided against and why."],
+    ["Stakeholder cards", "Give each team two cards at a time, three times. The person in the role named on the card reads it out, the team discusses it and the Coordinator decides whether to accept, adapt or reject it. Every card goes in the log."],
+    ["Planning", "Teams complete both planning sheets: decision, package, 12-week plan and success measures."],
+    ["Report", "Each person writes their section of the report to Helen Marsh, using the headings on the Your report page."],
+    ["Debrief", "Which card made the biggest difference to your plan? Which tool was most useful? Did the right person make the decisions?"]
   ],
   "cardMap": [
-    [1, "Sunk cost pressure from the person with most power", "Cost-benefit, stakeholder map", "27, 25"],
-    [2, "Respected leader resisting: anger stage", "Kübler-Ross, ADKAR (Desire), Lewin", "3, 19, 24"],
-    [3, "The real cause is training, not the system", "ADKAR (Knowledge, Ability)", "2"],
-    [4, "Phone and group bookings never enter the system", "Six Sigma, Gantt (priority)", "Links 14"],
-    [5, "Night team left out; fire list wrong", "McKinsey 7S (Staff, Skills), Lewin", "Links 18"],
-    [6, "Bad data costs money in other departments", "TQM", "Links 9"],
-    [7, "Budget discipline: F4 eats the budget", "Cost-benefit", "8"],
-    [8, "Pace and wellbeing; cost of losing staff", "Kübler-Ross, ADKAR", "21"],
-    [9, "Other teams working round the system", "Kaizen, TQM", "Links 6"],
-    [10, "Fear, not refusal; wants to practise", "ADKAR (Ability), Nudge; F7", ""],
-    [11, "Useful offer from someone who gains from it", "Stakeholder map", "12"],
-    [12, "Red herring: over budget, same people problem", "Cost-benefit", "11, 7"],
-    [13, "Loyal customer about to walk", "F6, Customer & Comms plan", ""],
-    [14, "£14,000 at risk; urgency", "Kotter (urgency)", "Links 4"],
-    [15, "Symptoms in public: check-in time, reviews", "TQM, measuring success", ""],
-    [16, "Biggest client threatens to leave", "Cost-benefit, priorities", "Links 4"],
-    [17, "Wants dates and costs, not detail", "Gantt, PRINCE2", ""],
-    [18, "Legal must-do: accurate night list", "PESTLE (Legal)", "Links 5"],
-    [19, "Paper is a legal risk too", "PESTLE (Legal)", "2"],
-    [20, "Easter date cannot move", "Gantt, critical path", "Links 14"],
-    [21, "Force it now: refreeze too hard", "Lewin", "22, 8"],
-    [22, "Consult first: costs two of the 12 weeks", "Kotter (guiding team)", "21"],
-    [23, "The root cause, cheaply fixed", "Six Sigma (Analyse)", ""],
-    [24, "Online demand makes scrapping costly", "PESTLE (Social, Technological)", "2"],
-    [25, "Family politics pushing a switch", "Stakeholder map (power)", "1, 27"],
-    [26, "Culture problem across the whole hotel", "McKinsey 7S (Shared values), TQM", ""],
-    [27, "Sunk cost, said plainly", "Cost-benefit", "1, 25"],
-    [28, "Measure before and after", "Six Sigma (Measure), TQM; F5", ""],
-    [29, "Training has to be a task in the plan", "Gantt, ADKAR", ""],
-    [30, "Public statement needed fast", "Customer & Comms plan", ""]
+    [1, "The owner wants to keep it because of the money already spent", "Cost-benefit, stakeholder map", "27, 25"],
+    [2, "A respected long-serving member of staff resisting the change", "Kübler-Ross, ADKAR, Lewin", "3, 19, 24"],
+    [3, "Suggests the real issue is training", "ADKAR", "2"],
+    [4, "Phone and group bookings are not getting onto the system", "Six Sigma, Gantt", "Goes with 14"],
+    [5, "Night staff were left out; fire list is wrong", "McKinsey 7S, Lewin", "Goes with 18"],
+    [6, "Bad data is costing money in the kitchen", "TQM", "Goes with 9"],
+    [7, "Wants the figures; a temporary receptionist uses up a lot of the budget", "Cost-benefit", "8"],
+    [8, "Staff wellbeing and the cost of losing more staff", "Kübler-Ross, ADKAR", "21"],
+    [9, "Housekeeping are working around the system", "Kaizen, TQM", "Goes with 6"],
+    [10, "Nervous rather than unwilling; wants to practise", "ADKAR, Nudge; option F7", ""],
+    [11, "Useful offer, but from someone who would make money from it", "Stakeholder map", "12"],
+    [12, "Over budget and doesn't fix the staff issues", "Cost-benefit", "11, 7"],
+    [13, "Loyal guest about to go elsewhere", "Option F6", ""],
+    [14, "£14,000 booking at risk", "Kotter (urgency)", "Goes with 4"],
+    [15, "Public review showing the problems guests see", "TQM", ""],
+    [16, "Biggest client threatening to leave", "Cost-benefit", "Goes with 4"],
+    [17, "Wants a plan with costs and dates", "Gantt, PRINCE2", ""],
+    [18, "Legal requirement to know who is in each room", "PESTLE (legal)", "Goes with 5"],
+    [19, "Going back to paper also has a legal risk", "PESTLE (legal)", "2"],
+    [20, "The Easter deadline can't move", "Gantt, critical path", "Goes with 14"],
+    [21, "Wants to force the change straight away", "Lewin", "22, 8"],
+    [22, "Wants consultation, which takes two weeks of the 12", "Kotter", "21"],
+    [23, "Finds the main cause of double bookings, and it's cheap to fix", "Six Sigma", ""],
+    [24, "Going back to paper would lose online bookings", "PESTLE", "2"],
+    [25, "Family pressure to switch systems", "Stakeholder map", "1, 27"],
+    [26, "Low morale across the whole hotel", "McKinsey 7S, TQM", ""],
+    [27, "Money already spent shouldn't decide it", "Cost-benefit", "1, 25"],
+    [28, "A way of measuring whether things improve", "Six Sigma, TQM; option F5", ""],
+    [29, "Training needs to be in the plan", "Gantt, ADKAR", ""],
+    [30, "The hotel needs to respond publicly", "Customer & Comms", ""]
   ],
   "causes": [
-    "Rushed rollout: live in one weekend, one two-hour session, night team untrained.",
-    "Two systems running: the paper diary was never removed, so nothing was refrozen.",
-    "Set-up gaps: group and phone bookings, room status and night check-in were never configured.",
-    "One system setting lets two people edit the same room at once (card 23)."
+    "The system was rushed in over one weekend with two hours of training, and the night staff had none.",
+    "The paper diary was never taken away, so staff are running two systems.",
+    "Group and phone bookings, room status and night check-in were never set up properly.",
+    "A system setting allows two people to edit the same room at once (card 23)."
   ],
   "strong": [
-    "Fix, not scrap or replace. Scrapping loses 35% of bookings and brings a data protection risk. Replacing costs £18,000, over budget, and repeats the same people problem.",
-    "Good tool fits: Six Sigma or Kaizen for double bookings, ADKAR or Kübler-Ross for reception staff, Lewin for removing the paper diary, Gantt for the Easter deadline, cost-benefit for the decision.",
-    "Weaker answers pick tools because they sound impressive, or let card 1 or card 25 decide."
+    "Most strong reports will recommend fixing StayDesk. Going back to paper loses 35% of bookings and creates a data protection risk. Replacing it costs £18,000, which is over budget, and the same staff problems would still be there.",
+    "Sensible tool choices include Six Sigma or Kaizen for the double bookings, ADKAR or Kübler-Ross for the reception staff, Lewin for getting rid of the paper diary, a Gantt chart for the Easter deadline and cost-benefit for the decision.",
+    "Weaker reports name tools without saying what they found, or let card 1 or card 25 make the decision for them."
   ],
   "sample": {
     "items": [
@@ -77,27 +77,28 @@ window.FIXIT_TEACHER = {
     ],
     "total": "£10,800",
     "working": [
-      "Refunds: (41 - 3) double bookings x £180 = £6,840 saved every 12 weeks.",
-      "Overtime back to last year: £6,500 - £1,200 = £5,300 saved every 12 weeks.",
-      "Together about £12,140 every 12 weeks, so a £10,800 package pays back in about 11 weeks.",
-      "It also protects the coach contract (30% of winter guests) and £14,000 weddings."
+      "Refunds: (41 - 3) x £180 = £6,840 saved every 12 weeks.",
+      "Overtime back to last year's level: £6,500 - £1,200 = £5,300 saved every 12 weeks.",
+      "Total saving of about £12,140 every 12 weeks, so a £10,800 package pays for itself in about 11 weeks.",
+      "It also helps keep the coach company (30% of winter guests) and the £14,000 wedding."
     ],
-    "note": "Any package that fits £12,000 and is justified is fine. Teams without card 23 cannot use it."
+    "note": "Any package of £12,000 or less is fine if the team can justify it. Teams that didn't get card 23 can't include it."
   },
+  "boardQsTitle": "Questions to ask teams while they work",
   "boardQs": [
     "Why not just go back to paper? It worked for 30 years.",
-    "The £22,000 is gone. Why should it matter to your decision?",
-    "What happens on day one of your plan?",
-    "How will we know by Easter that it is working?",
+    "The £22,000 has already gone. Should it affect your decision?",
+    "What happens in the first week of your plan?",
+    "How will Helen know by Easter that it has worked?",
     "Which stakeholder did you say no to, and why?",
-    "Why that change model and not the others?"
+    "Why did you choose that change model over the others?"
   ],
   "criteria": [
-    "Diagnosis: real causes, not symptoms",
-    "Tools: right tools, and why not others",
-    "Stakeholders: cards changed the plan where it made sense",
-    "Numbers: package fits £12,000; savings worked out",
-    "Plan: realistic for 12 weeks; critical path clear",
-    "Pitch: every seat spoke; board question answered"
+    "Causes: finds the real causes using the figures",
+    "Tools: suitable tools, explains what they showed",
+    "Stakeholders: uses the cards and explains decisions",
+    "Costs: £12,000 or less, savings worked out",
+    "Plan: realistic 12 weeks, critical path shown",
+    "Report: all sections written, clear and in order"
   ]
 };

@@ -66,7 +66,7 @@ li + li { margin-top: 0.2em; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; vertical-align: top; padding: 1.4mm 2mm; }
 .data th, .data td { border-bottom: 1px solid var(--rule); }
-.money th, .money td { padding: 1mm 2mm; font-size: 9.5pt; }
+.money th, .money td { padding: 0.8mm 2mm; font-size: 9.5pt; }
 .data thead th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--soft); border-bottom: 2px solid var(--ink); }
 .data tbody th { font-weight: 700; }
 .num { text-align: right; white-space: nowrap; }
@@ -110,7 +110,7 @@ table.write td { height: 9mm; }
 
 .seats, .pitch { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 0 0 3mm; }
 .seats li, .pitch li { margin: 0; border: 1px solid var(--rule); border-top: 5px solid var(--c); border-radius: 2mm; padding: 2.5mm 3.5mm; }
-.seats p { font-size: 9.5pt; margin-bottom: 0; }
+.seats p { font-size: 9.2pt; margin-bottom: 0; }
 .seat-name { display: flex; align-items: center; gap: 2mm; font-size: 12pt; margin-bottom: 1.5mm; }
 .seats .seat-who { margin: 2mm 0 0; font-weight: 700; font-size: 10pt; }
 .budget { margin-top: 3mm; font-size: 11pt; }
@@ -136,6 +136,21 @@ table.write td { height: 9mm; }
 .smap-box { border: 1px solid var(--line); padding: 3mm 4mm; }
 .smap-title { font-weight: 800; font-size: 12pt; margin: 0; }
 .smap-sub { font-size: 9pt; color: var(--soft); margin: 0; }
+
+/* ---------- Report ---------- */
+
+.memo { border: 1.5px solid var(--ink); border-radius: 2mm; padding: 3mm 5mm; margin: 3mm 0 5mm; }
+.memo p { margin: 1.5mm 0; display: flex; align-items: flex-end; gap: 2mm; font-weight: 700; }
+.fill-wide { flex: 1; }
+.report { font-size: 10pt; }
+.report tbody th { width: 46mm; }
+.report td:nth-child(2) { width: 42mm; }
+.report th, .report td { padding: 2.2mm 2mm; }
+.checklist { list-style: none; padding: 0; }
+.checklist li { display: flex; align-items: center; gap: 3mm; margin: 2.5mm 0; font-size: 11pt; }
+.tools .tool-name { width: 50mm; }
+.tools { font-size: 9.5pt; }
+.tools th, .tools td { padding: 1.2mm 2mm; }
 
 /* ---------- Planning ---------- */
 
