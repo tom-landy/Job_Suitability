@@ -69,7 +69,7 @@ main:focus { outline: none; }
 /* ---------- Site nav ---------- */
 
 .site-nav { padding: 0.75rem 0; border-bottom: 1px solid rgb(127 140 170 / 0.35); }
-.site-nav .wrap { display: flex; justify-content: flex-end; }
+.site-nav .wrap { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.5rem; }
 .site-nav a { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; padding: 0 0.25rem; font-weight: 800; }
 .dark .site-nav a { color: var(--on-dark); }
 .light .site-nav a { color: var(--ink); }
