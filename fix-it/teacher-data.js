@@ -100,5 +100,89 @@ window.FIXIT_TEACHER = {
     "Costs: £12,000 or less, savings worked out",
     "Plan: realistic 12 weeks, critical path shown",
     "Report: all sections written, clear and in order"
-  ]
+  ],
+  "groups": {
+    "title": "Groups of three",
+    "intro": "Every group has Finance & Quality. Each group then picks two of the other three roles, so one role is missing in every group. The missing role's work still has to be done, but nobody owns it, and that is where the problems show up. Use this sheet to know what to expect from each group and what to push them on.",
+    "every": [
+      "Finance & Quality builds the package within £12,000, works out the savings, decides how success will be measured and writes section 5 of the report.",
+      "All six report sections are still needed. The group decides who writes the section belonging to the missing role.",
+      "If a card names the missing role, the group decides who takes it and writes that person's name in the stakeholder log.",
+      "Mark whether the work of the missing role got done, not whether the role was there."
+    ],
+    "dealTip": "To make the gap show, deal each group at least one card for its missing role in every round.",
+    "cardsFor": {
+      "T": "1, 5, 8, 21, 22, 25, 26",
+      "O": "4, 9, 11, 18, 20, 23, 29",
+      "S": "2, 3, 10, 13, 14, 15, 24, 30"
+    },
+    "sectionsFor": {
+      "T": "1 (summary and recommendation)",
+      "O": "2 (what went wrong) and 3 (the plan)",
+      "S": "4 (staff and guests)"
+    },
+    "configs": [
+      {
+        "missing": "T",
+        "has": [
+          "O",
+          "S",
+          "D"
+        ],
+        "expect": "Strong on detail. Expect a proper 12-week plan, a full stakeholder log and costs that add up.",
+        "issues": [
+          "Nobody makes the final call on the cards, so discussions drag on or get settled by whoever talks loudest. Cards get marked \"adapt\" without saying what changes.",
+          "No change model, or one added at the end to fill a gap. Kotter or Lewin is named in the report but doesn't shape the plan.",
+          "Section 1 and section 6 are weak, and the sections read like three separate reports.",
+          "Cards that clash (1 and 27, 21 and 22) are left unresolved."
+        ],
+        "push": [
+          "Who decided that?",
+          "Which change model are you using, and where does it show up in your plan?",
+          "Agree now who makes the final decision on each card."
+        ]
+      },
+      {
+        "missing": "O",
+        "has": [
+          "T",
+          "S",
+          "D"
+        ],
+        "expect": "A clear decision and a good grip on the people side: staff, guests, consultation and a change model.",
+        "issues": [
+          "Causes stay vague (\"staff need more training\") with no look at the booking process: phone and group bookings, room status, night check-ins.",
+          "Card 23, the cheap fix for most double bookings, is easy to miss or treat as a side issue.",
+          "No realistic timeline. No Gantt chart or critical path, and everything happens in week 1. Nobody checks it can be done by Easter.",
+          "No project method chosen. Sections 2 and 3 of the report are thin."
+        ],
+        "push": [
+          "Talk me through it week by week.",
+          "What happens to a phone booking at the moment, step by step?",
+          "What has to be finished before Easter, and what can wait?"
+        ]
+      },
+      {
+        "missing": "S",
+        "has": [
+          "T",
+          "O",
+          "D"
+        ],
+        "expect": "A tidy plan with dates and costs, strong on fixing the process and making the decision.",
+        "issues": [
+          "Staff are treated as a problem to fix rather than people to bring with them. Likely to accept card 21 (force it through) and ignore cards 8 and 22.",
+          "Guests are forgotten. Cards 13, 14, 15 and 30 get no proper response, and the free dinner (F6) is the first thing cut.",
+          "No ADKAR, Kübler-Ross or Nudge, so Marcus (card 2) is simply overruled.",
+          "The stakeholder log and map are patchy because nobody owns them. Section 4 of the report is thin."
+        ],
+        "push": [
+          "How will Marcus feel about your plan, and what will you do about it?",
+          "What do you say to Chloe and Ryan about their wedding?",
+          "Who is keeping the stakeholder log?"
+        ]
+      }
+    ],
+    "debrief": "Debrief question: which role did your group leave out, and what went wrong, or nearly went wrong, because of it?"
+  }
 };

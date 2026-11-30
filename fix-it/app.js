@@ -232,6 +232,35 @@
     return out.join("");
   }
 
+
+  // ---------- Groups of three ----------
+
+  function groupBlock(c) {
+    return '<section class="gblock" style="--c:#' + Q.roles[c.missing].color + '">' +
+      '<h2 class="gtitle">No ' + esc(Q.roles[c.missing].name) + ' <span class="ghas">' +
+      c.has.map(function (k) { return seatTag(k); }).join("") + "</span></h2>" +
+      "<p><strong>What to expect:</strong> " + esc(c.expect) + "</p>" +
+      "<h3>Problems that come up</h3><ul>" + c.issues.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>" +
+      "<h3>Questions to push them with</h3><ul>" + c.push.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></section>";
+  }
+
+  function groupsSheet() {
+    var G = window.FIXIT_TEACHER.groups;
+    var out = [];
+    out.push(sheet(G.title, '<p class="lead">' + esc(G.intro) + "</p>" +
+      "<h3>Every group</h3><ul>" + G.every.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul>" +
+      '<table class="data groups-sum"><thead><tr><th>Missing role</th><th>Group has</th><th>Cards for the missing role</th><th>Report sections</th></tr></thead><tbody>' +
+      G.configs.map(function (c) {
+        return "<tr><td>" + seatTag(c.missing) + "</td><td>" + c.has.map(function (k) { return shape(k); }).join(" ") +
+          "</td><td>" + esc(G.cardsFor[c.missing]) + "</td><td>" + esc(G.sectionsFor[c.missing]) + "</td></tr>";
+      }).join("") + "</tbody></table>" +
+      '<p class="note">' + esc(G.dealTip) + "</p>" +
+      groupBlock(G.configs[0]), "teacher", "Teacher only"));
+    out.push(sheet("", groupBlock(G.configs[1]) + groupBlock(G.configs[2]) + '<p class="note">' + esc(G.debrief) + "</p>",
+      "teacher", "Teacher only"));
+    return out.join("");
+  }
+
   // ---------- Landing ----------
 
   function landing() {
@@ -241,6 +270,7 @@
       '<li><a href="pdf/team-pack.pdf">Team pack (PDF)</a> <span>1 per team</span> · <a href="?part=team">view</a></li>' +
       '<li><a href="pdf/stakeholder-cards.pdf">Stakeholder cards (PDF)</a> <span>1 set, cut up</span> · <a href="?part=cards">view</a></li>' +
       '<li><a href="pdf/teacher-notes.pdf">Teacher notes (PDF)</a> <span>1 copy</span> · <a href="?part=teacher">view</a></li>' +
+      '<li><a href="pdf/groups-of-three.pdf">Groups of three (PDF)</a> <span>1 copy</span> · <a href="?part=groups">view</a></li>' +
       '</ul><p><a href="../index.html">Back to the quiz</a></p></section>';
   }
 
@@ -249,6 +279,7 @@
     if (part === "team") html = teamPack();
     else if (part === "cards") html = cards();
     else if (part === "teacher") html = teacher();
+    else if (part === "groups") html = groupsSheet();
     else html = landing();
     document.body.classList.toggle("is-pack", !!part && part !== "landing");
     root.innerHTML = html;
@@ -256,7 +287,7 @@
     document.body.setAttribute("data-ready", "1");
   }
 
-  if (part === "teacher") {
+  if (part === "teacher" || part === "groups") {
     var s = document.createElement("script");
     s.src = "teacher-data.js";
     s.onload = render;

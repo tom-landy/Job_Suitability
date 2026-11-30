@@ -200,6 +200,16 @@ table.write td { height: 9mm; }
 .judge td { height: 14mm; }
 .judge th:first-child { width: 26mm; }
 
+/* ---------- Groups of three ---------- */
+
+.groups-sum { font-size: 9.5pt; margin: 2mm 0 3mm; }
+.groups-sum td { vertical-align: middle; }
+.gblock { border: 1px solid var(--rule); border-radius: 2mm; padding: 1mm 5mm 1mm; margin: 0 0 5mm; }
+.gtitle { font-size: 15pt; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2mm 4mm; margin: 2mm 0; }
+.ghas { display: inline-flex; gap: 4mm; font-size: 9.5pt; font-weight: 700; }
+.gblock h3 { margin-top: 2mm; font-size: 10.5pt; }
+.gblock ul { margin-bottom: 2mm; }
+
 /* ---------- Print ---------- */
 
 @media print {
